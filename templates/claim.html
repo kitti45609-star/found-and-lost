@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim & Recovery | Lost & Found</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: #F4F8F5;
+            color: #173D37;
+        }
+
+        .header {
+            background: linear-gradient(120deg, #103C36, #087F78, #20A99B);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-family: Georgia, serif;
+            font-size: 34px;
+        }
+
+        .header p {
+            color: #E0F4ED;
+            margin-top: 10px;
+        }
+
+        .success-message {
+            background: #E5F4ED;
+            color: #087F78;
+            padding: 15px;
+            margin: 25px auto;
+            width: 90%;
+            max-width: 550px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .form-card {
+            background: white;
+            width: 90%;
+            max-width: 550px;
+            margin: 40px auto;
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid #E5EEE9;
+            box-shadow: 0 8px 25px rgba(20,80,65,0.07);
+        }
+
+        .form-card h2 {
+            font-family: Georgia, serif;
+            margin-bottom: 10px;
+        }
+
+        .form-card .intro {
+            color: #788681;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin: 18px 0 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #DCE8E1;
+            border-radius: 9px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #087F78;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(120deg, #087F78, #20A99B);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #087F78;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Claim & Recovery</h1>
+        <p>Let's help you recover what belongs to you.</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="success-message">
+                ✓ {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="form-card">
+
+        <h2>Submit a Claim</h2>
+
+        <p class="intro">
+            Enter the Found Item ID and your details.
+            Your request will be sent to the administrator for review.
+        </p>
+
+        <form action="/claim" method="POST">
+
+            <label for="item_id">Found Item ID</label>
+            <input
+                type="number"
+                id="item_id"
+                name="item_id"
+                placeholder="Enter the item ID"
+                min="1"
+                required
+            >
+
+            <label for="claimant_name">Your Name</label>
+            <input
+                type="text"
+                id="claimant_name"
+                name="claimant_name"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="message">Claim Message</label>
+            <textarea
+                id="message"
+                name="message"
+                placeholder="Explain why this item belongs to you..."
+                required
+            ></textarea>
+
+            <button type="submit">Submit Claim →</button>
+
+        </form>
+
+        <a href="/" class="back-link">← Back to Home</a>
+
+    </div>
+
+</body>
+</html>

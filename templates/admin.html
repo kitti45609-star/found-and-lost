@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Lost & Found</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .admin-header {
+            background: linear-gradient(120deg, #103C36, #087F78, #20A99B);
+            color: white;
+            padding: 30px 40px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .admin-header h1 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+        }
+
+        .admin-header p { color: #E0F4ED; }
+
+        .admin-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .admin-nav a {
+            color: #087F78;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .admin-nav .logout-link {
+            margin-left: auto;
+            background: #F8E8E1;
+            color: #A45134;
+            padding: 10px 17px;
+            border-radius: 8px;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            border: 1px solid #E9E3D8;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            color: #087F78;
+        }
+
+        .stat-card p { color: #77766D; }
+
+        .claim-card {
+            background: white;
+            border: 1px solid #E9E3D8;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 15px;
+        }
+
+        .claim-card p {
+            margin: 9px 0;
+            color: #555D54;
+        }
+
+        .status {
+            display: inline-block;
+            background: #E2EFE5;
+            color: #315A43;
+            padding: 5px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .action-buttons button {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .approve-btn {
+            background: #087F78;
+            color: white;
+        }
+
+        .reject-btn {
+            background: #F8E8E1;
+            color: #A45134;
+        }
+
+        @media (max-width: 768px) {
+            .admin-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 420px) {
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-header { padding: 24px; }
+
+            .admin-nav .logout-link { margin-left: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="section">
+
+    <div class="admin-header">
+        <p>COMMUNITY MANAGEMENT</p>
+        <h1>Admin Dashboard</h1>
+        <p>Monitor reports and manage claim requests.</p>
+    </div>
+
+    <div class="admin-nav">
+        <a href="/">Home</a>
+        <a href="/items">All Items</a>
+        <a href="/matches">Smart Matching</a>
+        <a href="/logout" class="logout-link">Logout ↗</a>
+    </div>
+
+    <h2>Dashboard Overview</h2>
+
+    <div class="admin-stats">
+
+        <div class="stat-card">
+            <h2>{{ total_items }}</h2>
+            <p>Total Items</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ lost_items }}</h2>
+            <p>Lost Items</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ found_items }}</h2>
+            <p>Found Items</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ total_claims }}</h2>
+            <p>Claim Requests</p>
+        </div>
+
+    </div>
+
+    <h2>Claim Requests</h2>
+    <p>Review requests submitted by community members.</p>
+
+    {% for claim in claims %}
+
+    <div class="claim-card">
+
+        <p><strong>Claim ID:</strong> {{ claim[0] }}</p>
+        <p><strong>Found Item ID:</strong> {{ claim[1] }}</p>
+        <p><strong>Claimant:</strong> {{ claim[2] }}</p>
+        <p><strong>Message:</strong> {{ claim[3] }}</p>
+
+        <p>
+            <strong>Status:</strong>
+            <span class="status">{{ claim[4] }}</span>
+        </p>
+
+        {% if claim[4] == 'Pending' %}
+
+        <div class="action-buttons">
+
+            <form method="POST" action="/update_claim/{{ claim[0] }}/Approved">
+                <button type="submit" class="approve-btn">Approve</button>
+            </form>
+
+            <form method="POST" action="/update_claim/{{ claim[0] }}/Rejected">
+                <button type="submit" class="reject-btn">Reject</button>
+            </form>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+    <div class="claim-card">
+        <p>No claim requests have been submitted yet.</p>
+    </div>
+
+    {% endfor %}
+
+    <p><a href="/">← Back to Homepage</a></p>
+
+</div>
+
+</body>
+</html>
